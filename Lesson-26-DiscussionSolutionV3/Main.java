@@ -23,9 +23,33 @@ class Main {
     
     char[] letters = new char[26];
     char[] symbols = new char[26];
-   for (int x = 0; x < 26; x++) {
-      letters[x] = (char)('a' + x);
-    }
+   
+    letters[0] = 'a';
+    letters[1] = 'b';
+    letters[2] = 'c';
+    letters[3] = 'd';
+    letters[4] = 'e';
+    letters[5] = 'f';
+    letters[6] = 'g';
+    letters[7] = 'h';
+    letters[8] = 'i';
+    letters[9] = 'j';
+    letters[10] = 'k';
+    letters[11] = 'l';
+    letters[12] = 'm';
+    letters[13] = 'n';
+    letters[14] = 'o';
+    letters[15] = 'p';
+    letters[16] = 'q';
+    letters[17] = 'r';
+    letters[18] = 's';
+    letters[19] = 't';
+    letters[20] = 'u';
+    letters[21] = 'v';
+    letters[22] = 'w';
+    letters[23] = 'x';
+    letters[24] = 'y';
+    letters[25] = 'z';
 
     symbols[0] = '\u2500';
     symbols[1] = '\u2501';
@@ -55,24 +79,24 @@ class Main {
     symbols[25] = '\u2519';
 
     String step3 = subEncryption(step2, letters, symbols);
-    print("Step 3: " + step3);
+    print(step3);
 
     Input.writeFile("Encode.txt", step3);
 
 
     
     String decode3 = subDecryption(step3, symbols, letters);
-    print("Decode Step 3: " + decode3);
+    print(decode3);
 
     
     String decode2 = decode(decode3);
-    print("Decode Step 2: " + decode2);
+    print(decode2);
 
     
    String decode1 = swapBack(decode2);
-    print("Decode Step 1: " + decode1);
+    print(decode1);
 
-    Input.writeFile("Decode.txt", decode1);
+    Input.writeFile("Decode.txt",decode1);
   }
 
 
@@ -90,15 +114,19 @@ class Main {
       bld += three + two + one;
     }
 
-    int left = txt.length() % 3;
+   int left = txt.length() % 3;
 
-    if (left > 0) {
-      bld += txt.substring(txt.length() - left);
+    if (left == 1) {
+      bld = bld + txt.substring(txt.length() - 1);
     }
+
+    if (left == 2) {
+      bld = bld + txt.substring(txt.length() - 2);
+    }
+
 
     return bld;
   }
-
 
  
   String encode(String txt) {
@@ -223,14 +251,19 @@ class Main {
 
       bld += three + two + one;
     }
+  int left = txt.length() % 3;
 
-    int left = txt.length() % 3;
+  if (left == 1) {
+    bld = bld + txt.substring(txt.length() - 1);
+  }
 
-    if (left > 0) {
-      bld += txt.substring(txt.length() - left);
-    }
+  if (left == 2) {
+   bld = bld + txt.substring(txt.length() - 2);
+  }
 
-    return bld;
+ 
+
+return bld;
   }
 
 
